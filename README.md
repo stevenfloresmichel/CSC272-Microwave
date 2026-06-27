@@ -1,22 +1,26 @@
-# CSC272 — Simplified Microwave
+# CSC272 — Microwave & Person/Student/Instructor
 
-A Java class that simulates a microwave control panel with four buttons, each
+Two Java problems for CSC272, kept together in one project.
+
+```
+CSC272-Microwave/
+├── .project        # Eclipse project metadata
+├── .classpath      # Eclipse build path (src -> bin, default JRE)
+├── README.md
+└── src/
+    ├── Microwave.java     # Problem 1
+    ├── Person.java        # Problem 2 (superclass)
+    ├── Student.java       # Problem 2 (subclass)
+    ├── Instructor.java    # Problem 2 (subclass)
+    └── PersonTest.java    # Problem 2 (test program)
+```
+
+---
+
+## Problem 1 — Simplified Microwave
+
+A class that simulates a microwave control panel with four buttons, each
 implemented as a method.
-
-## Problem
-
-Design and implement a class that simulates a microwave control panel with four
-buttons:
-
-1. Increase the time by 30 seconds.
-2. Switch between power levels 1 and 2.
-3. A start button — prints `Cooking for ... seconds at level ...`.
-4. A reset button.
-
-Each button is implemented as a method, and `main` tests all four buttons in
-meaningful combinations with clear messages describing each operation.
-
-## Buttons (methods)
 
 | Button | Method | What it does |
 |--------|--------|--------------|
@@ -25,53 +29,57 @@ meaningful combinations with clear messages describing each operation.
 | Start | `start()` | Prints `Cooking for N seconds at level L` |
 | Reset | `reset()` | Clears the timer and returns power to level 1 |
 
-## Project layout
+`main` tests all four buttons in meaningful combinations with clear messages.
 
-```
-CSC272-Microwave/
-├── .project        # Eclipse project metadata
-├── .classpath      # Eclipse build path (src -> bin, default JRE)
-├── README.md
-└── src/
-    └── Microwave.java
-```
-
-## How to compile and run (command line)
-
-From inside the project folder:
+**Run it:**
 
 ```bash
-javac src/Microwave.java -d bin
+javac src/*.java -d bin
 java -cp bin Microwave
 ```
 
-## How to open in Eclipse
+---
+
+## Problem 2 — Person, Student, Instructor
+
+An inheritance example:
+
+- **`Person`** — superclass with a `name` and a `yearOfBirth`.
+- **`Student`** — subclass of `Person` that adds a `major`.
+- **`Instructor`** — subclass of `Person` that adds a `salary`.
+
+Each class declares its fields, a constructor, and an overridden `toString`.
+The subclass constructors call `super(...)` to reuse the `Person` constructor.
+`PersonTest` is a separate test program that creates one of each and prints
+them — both directly and through a `Person[]` array to demonstrate
+polymorphism.
+
+**Run it:**
+
+```bash
+javac src/*.java -d bin
+java -cp bin PersonTest
+```
+
+**Example output:**
+
+```
+--- Each object printed with its own toString ---
+Person[name=Pat Generic, yearOfBirth=1990]
+Student[name=Steven Flores, yearOfBirth=2002, major=Computer Science]
+Instructor[name=Dr. Smith, yearOfBirth=1975, salary=85000.0]
+
+--- Same objects through a Person[] array (polymorphism) ---
+Person[name=Pat Generic, yearOfBirth=1990]
+Student[name=Steven Flores, yearOfBirth=2002, major=Computer Science]
+Instructor[name=Dr. Smith, yearOfBirth=1975, salary=85000.0]
+```
+
+---
+
+## Opening in Eclipse
 
 **File → Import → Git → Projects from Git → Clone URI**, paste this repo's URL,
-and Eclipse will detect the `.project` file and import it as a ready-to-run Java
-project. Then right-click `Microwave.java` → **Run As → Java Application**.
-
-## Example output
-
-```
---- Test 1: heat something quickly on low power ---
-[+30s button] Time is now 30 seconds.
-[+30s button] Time is now 60 seconds.
-[Start button] Cooking for 60 seconds at level 1.
-
---- Test 2: reset, then cook longer on high power ---
-[Reset button] Cleared. Time: 0 seconds, Power level: 1.
-[+30s button] Time is now 30 seconds.
-[+30s button] Time is now 60 seconds.
-[+30s button] Time is now 90 seconds.
-[Power button] Power level switched to level 2.
-[Start button] Cooking for 90 seconds at level 2.
-
---- Test 3: toggling power back to level 1 ---
-[Power button] Power level switched to level 1.
-[Start button] Cooking for 90 seconds at level 1.
-
---- Test 4: pressing start with no time set ---
-[Reset button] Cleared. Time: 0 seconds, Power level: 1.
-[Start button] No time set - nothing to cook.
-```
+and Eclipse imports it as a ready-to-run Java project. To run a program,
+select either `Microwave.java` or `PersonTest.java` in the Package Explorer,
+then **Run As → Java Application**.
