@@ -1,0 +1,12 @@
+# Compiled Java class files
+*.class
+
+# Eclipse build output
+bin/
+
+# IDE / OS junk
+.idea/
+*.iml
+.vscode/
+.settings/
+.DS_Store
